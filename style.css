@@ -1,0 +1,104 @@
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Open+Sans&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body 
+    {
+    font-family: 'Open Sans', sans-serif;
+    background: #ffccff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    /* overflow: hidden; ← remove or comment this line */
+    position: relative;
+    text-align: center;
+    padding: 30px;
+    transition: background-color 1s ease, box-shadow 1s ease;
+}
+
+
+/* Container Styling */
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 700px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    z-index: 2;
+    position: relative;
+}
+
+/* Title Styling */
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3em;
+    color: #e75480;
+    margin-bottom: 30px;
+}
+
+/* Love Letter Styling */
+.letter {
+    font-size: 1.2em;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* Signature Styling */
+.sign {
+    margin-top: 30px;
+    font-size: 1.1em;
+    font-style: italic;
+    color: #888;
+}
+
+/* Footer Styling */
+footer {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #999;
+}
+
+/* Floating Hearts Animation */
+.hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hearts::before,
+.hearts::after {
+    content: "💖 💗 💘 💝 💞 💕";
+    font-size: 2rem;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    animation: floatHearts 10s linear infinite;
+    opacity: 0.5;
+}
+
+.hearts::after {
+    animation-delay: 5s;
+    opacity: 0.2;
+}
+
+@keyframes floatHearts {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+    }
+}
